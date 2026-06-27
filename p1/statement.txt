@@ -1,0 +1,276 @@
+1. Expense Tracker API ⭐⭐ (Warm-up)
+
+Kyun?
+Ye har backend developer kabhi na kabhi banata hai.
+
+Concepts
+Full CRUD
+PostgreSQL
+SQLAlchemy
+Query Parameters
+Validation
+Filtering
+Extra Challenges
+Filter by category
+Filter by date
+Filter by amount range
+Sort by latest expense
+
+--------------------------------------------------------------------------------------------------------------------------
+
+Project 2 — Expense Tracker API ⭐⭐⭐
+
+Real-world backend.
+
+Table
+id
+title
+amount
+category
+date
+
+Examples
+
+Pizza
+800
+Food
+
+Uber
+350
+Travel
+
+Netflix
+199
+Subscription
+Endpoints
+POST /expenses
+
+GET /expenses
+
+GET /expenses/{id}
+
+PUT /expenses/{id}
+
+DELETE /expenses/{id}
+Extra
+GET /expenses?category=Food
+
+GET /expenses?min_amount=500
+
+Yahan tum query parameters aur filtering use karoge.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+
+🟢 Level 1 (Must Do)
+
+Ye sab har backend project me hone chahiye.
+
+1. Proper Response Model
+
+Abhi response me
+
+id ❌
+date ❌
+
+nahi aa rahe.
+
+ExpenseResponse ko complete banao.
+
+2. Validation
+
+Pydantic Field() use karo.
+
+Example requirements:
+
+Title minimum 3 characters
+Title maximum 100 characters
+Amount > 0
+Category minimum 3 characters
+3. Empty Result Handling
+
+Abhi
+
+if exp is None
+
+use hua hai.
+
+Isko sahi karo.
+
+4. Update API
+
+Date bhi update honi chahiye.
+
+5. Better Delete Response
+
+Instead of
+
+Expense is deleted
+
+return proper JSON.
+
+6. Rename Functions
+create_student
+
+↓
+
+create_expense
+
+etc.
+
+🟡 Level 2 (Real Backend Logic)
+
+Ye karte hi project ka level badh jayega.
+
+7. Dynamic Filtering
+
+Abhi
+
+category
+
+ya
+
+amount
+
+ya
+
+date
+
+Ek hi filter chal raha hai.
+
+Target:
+
+GET /expenses?
+category=Food&
+min_amt=500&
+max_amt=1000&
+exp_date=2026-06-26
+
+Sab filters ek saath kaam kare.
+
+Ye bahut important backend skill hai.
+
+8. Sorting
+
+Support karo
+
+sort=date
+
+Aur
+
+sort=amount
+9. Descending Order
+
+Support
+
+order=desc
+10. Search by Title
+
+Example
+
+GET /expenses/search?title=pizza
+
+Exact match mat karna.
+
+Contains search implement karna.
+
+🟠 Level 3 (Resume Worthy)
+
+Ab project interesting banega.
+
+11. Pagination
+
+Support
+
+page=1
+limit=10
+12. Total Expense
+
+API
+
+GET /expenses/total
+
+Response
+
+{
+    "total":18500
+}
+13. Expense Summary
+
+Response
+
+{
+    "Food":3500,
+    "Travel":2500,
+    "Shopping":1800
+}
+
+Backend me category-wise total nikalna.
+
+14. Recent Expenses
+
+Last 5 expenses.
+
+15. Today's Expenses
+GET /expenses/today
+🔴 Bonus Challenges (Company Level)
+
+Ye kar liye to bahut achha exposure milega.
+
+Duplicate Expense Prevention
+
+Agar
+
+Pizza
+500
+2026-06-26
+
+already hai
+
+to dobara allow na karo.
+
+Amount Validation
+
+Negative amount reject.
+
+Zero reject.
+
+Category Validation
+
+Sirf allow
+
+Food
+Travel
+Shopping
+Bills
+Entertainment
+Other
+
+Agar user bheje
+
+Football
+
+Reject.
+
+API Documentation
+
+Har endpoint me
+
+summary
+description
+
+add karo.
+
+Swagger professional lagega.
+
+Status Codes
+
+Har endpoint me proper status code use karo.
+
+Jaise
+
+POST → 201 Created
+DELETE → 200 ya 204
+GET → 200
+Invalid Data → 422
+Not Found → 404
