@@ -1,0 +1,143 @@
+Project: Personal Task Manager API ⭐⭐⭐⭐
+
+Ye basically mini Jira/Trello backend hai.
+
+Database Table
+Tasks
+id
+title
+description
+priority
+status
+deadline
+created_at
+
+Example:
+
+1
+Learn FastAPI
+Complete SQLAlchemy relationships
+High
+Pending
+2026-07-10
+2026-06-28
+Allowed Values
+Priority
+Low
+Medium
+High
+Status
+Pending
+In Progress
+Completed
+CRUD APIs
+Create Task
+POST /tasks
+Get All Tasks
+GET /tasks
+Get One Task
+GET /tasks/{id}
+Update Task
+PUT /tasks/{id}
+Delete Task
+DELETE /tasks/{id}
+Filtering APIs
+By Status
+GET /tasks?status=Pending
+By Priority
+GET /tasks?priority=High
+By Deadline
+GET /tasks?deadline=2026-07-10
+Combined Filtering
+
+Target:
+
+GET /tasks?
+status=Pending&
+priority=High
+
+Yahan dynamic query building seekhne milegi.
+
+Sorting
+Deadline
+GET /tasks/sort?field=deadline
+Created Date
+GET /tasks/sort?field=created_at
+Asc / Desc
+GET /tasks/sort?field=deadline&order=desc
+Search
+GET /tasks/search?keyword=fastapi
+
+Search in:
+
+title
+description
+
+Ye Expense Tracker me nahi tha.
+
+Statistics APIs
+Total Tasks
+GET /tasks/stats/total
+
+Response
+
+{
+  "total": 15
+}
+Completed Tasks
+GET /tasks/stats/completed
+Pending Tasks
+GET /tasks/stats/pending
+Tasks By Priority
+
+Response:
+
+{
+  "High": 5,
+  "Medium": 3,
+  "Low": 7
+}
+Business Logic
+
+Ab interesting part.
+
+Rule 1
+
+Deadline past date nahi ho sakti.
+
+Reject:
+
+{
+  "deadline":"2025-01-01"
+}
+Rule 2
+
+Status sirf:
+
+Pending
+In Progress
+Completed
+Rule 3
+
+Priority sirf:
+
+Low
+Medium
+High
+Rule 4
+
+Completed task ki deadline change nahi kar sakte.
+
+Ye pehla real business rule hai.
+
+Rule 5
+
+Duplicate title allow nahi.
+
+Example:
+
+Learn FastAPI
+
+already hai.
+
+Dobara create karne par error.
